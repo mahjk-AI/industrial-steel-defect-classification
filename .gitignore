@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter and IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Private/raw or intermediate dataset files (not redistributed)
+data/*
+!data/.gitkeep
+
+# Experiments and intermediate checkpoints
+runs/
+logs/
+models/experiments/
+*_smoke_test_image.png
+
+# Operating system
+.DS_Store
+Thumbs.db

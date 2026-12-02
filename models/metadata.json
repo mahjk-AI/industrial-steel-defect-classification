@@ -1,0 +1,38 @@
+{
+  "task": "image-level 6-class steel surface defect classification",
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "model_architectures": {
+    "custom_cnn": "DefectCNN(in_shape=3, hidden_units=(32,64,128), out_shape=6)",
+    "resnet18": "torchvision.models.resnet18, fc=Linear(512,6)"
+  },
+  "preprocessing": {
+    "custom_cnn": "RGB + Resize((224,224)) + ToTensor()",
+    "resnet18": "ResNet18_Weights.DEFAULT.transforms()"
+  },
+  "validation": {
+    "custom_cnn": {
+      "loss": 0.1263,
+      "accuracy": 0.9583
+    },
+    "resnet18": {
+      "loss": 0.01,
+      "accuracy": 1.0
+    }
+  },
+  "test": {
+    "resnet18": {
+      "loss": 0.0334,
+      "accuracy": 0.9880952380952381,
+      "correct": 166,
+      "total": 168
+    }
+  },
+  "metrics_provenance": "Reported in original user-provided training run; raw dataset unavailable here for recomputation"
+}
